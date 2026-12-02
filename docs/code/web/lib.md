@@ -1158,6 +1158,40 @@ through its own control, and clearing the filter panel must not move a buyer
 to another part of the country; the search text and the order belong to the
 toolbar, not the panel.
 
+## `apps/web/src/lib/use-image-fallback.ts`
+
+### `export function useImageFallback(sources)`
+
+An `<img>` that works down a list of URLs instead of showing the browser's
+broken-image icon. It returns the first source that has not failed, a `ref`,
+and the `onError` to put on the element; once every source has failed `src`
+is `null` and the caller draws its own fallback (the hero's dark ground, or
+nothing for the decorative keys).
+
+**The `ref` catches a failure that happened before hydration.** A server
+rendered `<img>` starts loading with the HTML; if it errors before React
+attaches `onError`, the event is gone. The effect checks
+`complete && naturalWidth === 0` — the same test `VehicleImage` makes for
+**BUG-109** — and counts that as a failure.
+
+**Failures are remembered by URL**, so a re-render does not retry a source
+that already failed, and a change of `sources` starts afresh only for URLs it
+has not seen.
+
+### `export function retryUrl(src)`
+
+The same file with `?retry=1` (or `&retry=1`). A transient failure — a dropped
+connection, a CDN hiccup — is usually gone a moment later, but the browser
+answers a second request for the identical URL from the failure it already
+has. The marker makes it a different URL, and a static file host ignores the
+parameter. Used only for files the web app serves itself, never an operator's
+URL.
+
+### `export function imageSources(...candidates)`
+
+The list, without blanks and repeats, so a configured photograph that _is_ the
+default is not tried twice.
+
 ## `apps/web/src/lib/use-debounced-value.ts`
 
 ### `export function useDebouncedValue<T>(value: T, delay: number): T`

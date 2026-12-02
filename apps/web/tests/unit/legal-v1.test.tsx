@@ -293,8 +293,8 @@ describe('two public legal documents', () => {
       { vehicles: [], dealers: [] },
       { districts: [], total: 0, cars: { total: 0, districts: {} } },
     ).map((row) => row.url);
-    expect(urls.some((url) => url.endsWith('/terms'))).toBe(true);
-    expect(urls.some((url) => url.endsWith('/privacy'))).toBe(true);
+    expect(urls.some((url) => url.endsWith('/terms'))).toBe(false);
+    expect(urls.some((url) => url.endsWith('/privacy'))).toBe(false);
   });
   it('publishes the two policies with confirmed business details in production without requiring a session', async () => {
     vi.stubEnv('APP_ENV', 'production');

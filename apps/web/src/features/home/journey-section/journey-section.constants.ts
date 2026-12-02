@@ -2,7 +2,7 @@ export const JOURNEY_STEPS = [
   {
     number: '01',
     title: 'Find a trusted dealership',
-    body: 'Explore our live directory of independent dealers whose identity and business have been checked.',
+    body: 'Explore our live directory of independent dealers, and look for the Dealer Verified badge on those that have completed verification.',
   },
   {
     number: '02',

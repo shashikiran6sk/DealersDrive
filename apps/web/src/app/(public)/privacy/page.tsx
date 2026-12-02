@@ -9,7 +9,7 @@ export function generateMetadata() {
   return pageMetadata({
     title: PRIVACY_V1.title,
     description: PRIVACY_V1.description,
-    route: { kind: 'resolved', canonical: '/privacy', isIndexable: legalPagesVisible() },
+    route: { kind: 'resolved', canonical: '/privacy', isIndexable: false },
   });
 }
 

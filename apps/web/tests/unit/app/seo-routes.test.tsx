@@ -14,12 +14,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import CarsPage, { generateMetadata as carsMetadata } from '@/app/(public)/cars/page';
 import { generateMetadata as contactMetadata } from '@/app/(public)/contact/page';
+import { generateMetadata as creditsMetadata } from '@/app/(public)/credits-and-refunds/page';
 import DealerDirectoryPage, {
   generateMetadata as dealersMetadata,
 } from '@/app/(public)/dealers/page';
 import HomePage, { generateMetadata as homeMetadata } from '@/app/(public)/page';
 import { generateMetadata as loginMetadata } from '@/app/(auth)/login/page';
 import { metadata as adminLoginMetadata } from '@/app/(auth)/admin/login/page';
+import { generateMetadata as privacyMetadata } from '@/app/(public)/privacy/page';
+import { generateMetadata as termsMetadata } from '@/app/(public)/terms/page';
 import { generateMetadata as rootMetadata } from '@/app/layout';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
@@ -138,7 +141,7 @@ describe('the root layout', () => {
     expect(meta.metadataBase?.toString()).toBe('https://www.dealers-drive.com/');
     expect(meta.applicationName).toBe('Dealers-Drive');
     expect(meta.title).toEqual({
-      default: 'Dealers-Drive | Used Cars from Verified Independent Dealers',
+      default: 'Dealers-Drive | Used Cars from Independent Dealers',
       template: '%s | Dealers-Drive',
     });
     expect(meta.openGraph).toMatchObject({ siteName: 'Dealers-Drive', locale: 'en_IN' });
@@ -178,7 +181,7 @@ describe('/', () => {
     const meta = homeMetadata();
 
     expect(meta.title).toEqual({
-      absolute: 'Dealers-Drive | Used Cars from Verified Independent Dealers',
+      absolute: 'Dealers-Drive | Used Cars from Independent Dealers',
     });
     expect(meta.description).toMatch(/independent dealers/);
     expect(meta.alternates?.canonical).toBe('https://www.dealers-drive.com/');
@@ -354,6 +357,35 @@ describe('/contact', () => {
     expect(meta.alternates?.canonical).toBe('https://www.dealers-drive.com/contact');
     expect(meta.robots).toMatchObject({ index: true });
     expect(meta.openGraph).toMatchObject({ url: 'https://www.dealers-drive.com/contact' });
+  });
+});
+
+/**
+ * The policies are for reading on the site, not for finding in a search
+ * engine: a result for "Dealers-Drive privacy policy" sends nobody to a car.
+ * They stay crawlable — robots.txt does not block them — because a crawler
+ * that cannot fetch a page never sees its `noindex`, and keeps the URL.
+ */
+describe('/terms, /privacy and /credits-and-refunds', () => {
+  it.each([
+    ['/terms', termsMetadata],
+    ['/privacy', privacyMetadata],
+    ['/credits-and-refunds', creditsMetadata],
+  ])('keeps %s out of the index but lets its links be followed', (path, metadata) => {
+    const meta = metadata();
+
+    expect(meta.robots).toEqual({ index: false, follow: true });
+    expect(meta.alternates?.canonical).toBe(`https://www.dealers-drive.com${path}`);
+  });
+
+  it('leaves them crawlable, so the noindex can be read', async () => {
+    const rules = (await robots()).rules;
+    const disallowed = (Array.isArray(rules) ? rules : [rules]).flatMap((rule) =>
+      rule.disallow === undefined ? [] : [rule.disallow].flat(),
+    );
+    for (const path of ['/terms', '/privacy', '/credits-and-refunds']) {
+      expect(disallowed.some((prefix) => path.startsWith(prefix))).toBe(false);
+    }
   });
 });
 

@@ -44,9 +44,6 @@ describe('buildSitemap', () => {
       'https://www.dealers-drive.com/cars',
       'https://www.dealers-drive.com/dealers',
       'https://www.dealers-drive.com/contact',
-      'https://www.dealers-drive.com/terms',
-      'https://www.dealers-drive.com/privacy',
-      'https://www.dealers-drive.com/credits-and-refunds',
       'https://www.dealers-drive.com/cars?district=vellore',
       'https://www.dealers-drive.com/dealers?district=vellore',
       'https://www.dealers-drive.com/dealers?district=kurnool',
@@ -62,6 +59,7 @@ describe('buildSitemap', () => {
 
     for (const url of urls) {
       expect(url).not.toMatch(/\/login|\/dealer\/|\/admin|\/saved|\/enquiries|\/api\//);
+      expect(url).not.toMatch(/\/terms|\/privacy|\/credits-and-refunds/);
       expect(url).not.toMatch(/[?&](q|sort|page|fuel|brand|city)=/);
     }
   });

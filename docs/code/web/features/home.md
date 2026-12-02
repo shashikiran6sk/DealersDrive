@@ -29,9 +29,23 @@ changing one is a constant, not an API change.
   would repeat the newest cars the stream already shows.
 - **Low kilometres is the `featured` one.** The redesign asked for a "hot"
   category. Nothing records views or enquiries per filter, so nothing can say
-  what is hot; under 1,00,000 km is useful to buyers and is a filter that exists.
-  The badge says _Featured_, which is true, rather than _Hot_, which would be a
-  claim.
+  what is hot; a low-kilometre search is useful to buyers and is a filter that
+  exists. The badge says _Featured_, which is true, rather than _Hot_, which
+  would be a claim.
+- **Low kilometres means under 50,000 km.** It was 1,00,000 km, which barely
+  narrowed anything and is the line the other four categories' cars mostly sit
+  under too. Indian cars cover roughly 8,000–15,000 km a year, lenders' guides
+  call about 40,000 km low for a four-to-five-year-old car, and the largest
+  comparable marketplace headlines its low-mileage search at 50,000 km, so it is
+  the number buyers already recognise. Chosen by the product owner over 60,000,
+  which would have matched the search page's own kilometre bands (20,000 /
+  40,000 / 60,000 / 1,00,000 in `KM_PRESETS`) but not the market.
+
+### `HOME_TEXT.lede`
+
+Says "across India", not a state. Dealers-Drive started in Tamil Nadu but is
+not limited to it, and no public copy names a single state as its reach — the
+district picker already groups places under every state a dealership is in.
 
 `RECENT_CAR_COUNT` (10) feeds both the stream and Recently added
 (`RECENT_ROW_COUNT`, 4), so one read serves two sections.
@@ -40,9 +54,19 @@ changing one is a constant, not an API change.
 
 ### `export async function loadHomeInventory()`
 
-Six reads, in parallel: the ten newest cars, and three cars for each category.
-All are `/v1/vehicles`, cached for 60 seconds under `VEHICLES_TAG`, which the
-dealer's lifecycle actions revalidate.
+Six reads, in parallel: the ten newest cars, and a pool of
+`CATEGORY_POOL_SIZE` (12) for each category, of which each card shows
+`CATEGORY_CAR_COUNT` (3). All are `/v1/vehicles`, cached for 60 seconds under
+`VEHICLES_TAG`, which the dealer's lifecycle actions revalidate.
+
+**The pools are dealt out, not shown as they come.** The categories overlap:
+an automatic SUV with low kilometres is in three of them, and while stock is
+small the newest such car led SUVs, Automatic and Low kilometres at once — the
+same photograph on card after card. Asking each category for a pool and
+spreading the cars across them with `spreadCategoryCars` fixes it without a
+new endpoint or a second request; twelve gives enough room for five
+overlapping categories to find different cars, and is well under the search
+limit of 48.
 
 **Promoted cars are available cars.** Reserved cars sort after every available
 one (R71), and the loader drops any card that is not `AVAILABLE`, so a section
@@ -72,6 +96,25 @@ the shortcuts and the explainers stay.
 
 One function so the hero shortcut and the card's button can never disagree
 about where a category goes.
+
+### `export function spreadCategoryCars(pools, count)`
+
+Deals each category its cars from its own pool so that no car is shown twice
+on the deck when the pools can avoid it.
+
+- **Slot by slot.** Every category gets its lead car before any gets a second,
+  so the lead — the only car a phone shows — is the one kept distinct first.
+- **The category with the fewest cars chooses first.** A category whose whole
+  pool is one car takes it before a larger one can; the larger one has others.
+  Ties keep deck order. The suggestion considered instead, a fixed position per
+  category (the newest for the first, the middle for the second…), still
+  collides whenever a pool is short, and makes no promise.
+- **Each pool keeps its order.** Newest stays newest; Under ₹10 lakh's cheapest
+  stays cheapest. Spreading only skips cars already shown elsewhere.
+- **A car repeats only as a last resort.** When everything left in a pool is
+  already on another card, the category shows a repeat rather than an empty
+  slot — a card with one car is fine, a blank lead is not. A car never repeats
+  within one category.
 
 ## `apps/web/src/features/home/hero-banner/hero-banner.tsx`
 
@@ -119,6 +162,15 @@ other ground, which is why it lives in the hero and is not a shared component.
 reserves 260px (190px below `lg`) before the file arrives, so the stream below
 it on a phone does not jump when it loads.
 
+**It never shows a broken image.** Visitors reported the keys sometimes
+arriving as a broken-image icon. The file is static, so the cause is a
+transient failure — a dropped connection, a CDN hiccup — not a missing asset.
+`useImageFallback` (`lib/use-image-fallback.ts`) asks once more, with a
+`?retry=1` marker so the browser does not reuse the failed response, and if
+that fails too the whole block renders nothing: the keys are decoration, so
+the hero without them is complete. A client component only for the `onError`
+handler.
+
 ## `apps/web/src/features/home/hero-keys/hero-keys.constants.ts` — `HERO_KEYS_IMAGE`
 
 `apps/web/public/images/home-keys.webp`, 535×560, twice the largest size it is
@@ -142,6 +194,21 @@ setting revalidates `CONFIG_TAG`, so the next homepage render uses it.
 
 Since the Deck redesign the photograph shows only when fewer than four cars are
 listed or the API is unreachable; with stock, the stream takes its place.
+
+## `apps/web/src/features/home/hero-banner/hero-photo.tsx`
+
+### `export function HeroPhoto({ image })`
+
+**A photograph that fails to load falls back, never to a broken-image icon.**
+An operator's URL can stop resolving and the committed file can fail in
+transit, so `useImageFallback` walks a list: the configured photograph, then
+the committed `HOME_HERO_IMAGE` (with _its_ description — the operator's alt
+would describe a picture no longer shown), then the committed file once more
+with `?retry=1`, then nothing, which leaves the frame's dark ground exactly as
+`image: null` does. A configured URL is not retried with a marker: an
+operator's host may treat an unknown query parameter differently, and the
+committed photograph is a better second choice. A client component only for
+the `onError` handler.
 
 ## `apps/web/src/features/home/stock-stream/stock-stream.tsx`
 

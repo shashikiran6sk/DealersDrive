@@ -138,7 +138,7 @@ describe('CategoryCard', () => {
   it('describes the category in its own facts', () => {
     render(<CategoryCard category={view(4, [car('a')])} position={4} total={5} />);
     expect(screen.getByText('Distance')).toBeInTheDocument();
-    expect(screen.getByText('Under 1,00,000 km')).toBeInTheDocument();
+    expect(screen.getByText('Under 50,000 km')).toBeInTheDocument();
     expect(screen.getByText(DECK_TEXT.featured)).toBeInTheDocument();
   });
 });

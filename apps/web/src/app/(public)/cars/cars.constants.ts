@@ -4,7 +4,7 @@ export const CARS_TEXT = {
   metaTitle: (place: string | undefined, page: number) =>
     `${place ? `Used Cars in ${place}` : 'Used Cars for Sale'}${page > 1 ? ` – Page ${page}` : ''}`,
   metaDescription: (place: string | undefined) =>
-    `Browse used cars for sale${place ? ` in ${place}` : ''} from verified independent dealerships on Dealers-Drive. Every listing is reviewed and its photographs checked against the Dealers-Drive photo standard.`,
+    `Browse used cars for sale${place ? ` in ${place}` : ''} from independent dealerships on Dealers-Drive. Every listing is reviewed and its photographs checked against the Dealers-Drive photo standard.`,
   listName: (place: string | undefined) => (place ? `Used cars in ${place}` : 'Used cars'),
   breadcrumbLabel: 'Breadcrumb',
   home: 'Home',
@@ -18,7 +18,7 @@ export const CARS_TEXT = {
   emptyAction: 'Browse dealers',
   emptyInTitle: (district: string) => `No cars found in ${district}`,
   emptyInMessage: (district: string) =>
-    `No verified dealership in ${district} has a car on the marketplace right now. Every other district is one click away.`,
+    `No dealership in ${district} has a car on the marketplace right now. Every other district is one click away.`,
   emptyInAction: 'Show all districts',
   emptyFilteredTitle: 'No vehicles match your current filters.',
   emptyFilteredInTitle: (district: string) =>

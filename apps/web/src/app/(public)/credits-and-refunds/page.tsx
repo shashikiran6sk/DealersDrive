@@ -9,11 +9,7 @@ export function generateMetadata() {
   return pageMetadata({
     title: CREDITS_POLICY.title,
     description: CREDITS_POLICY.description,
-    route: {
-      kind: 'resolved',
-      canonical: CREDITS_POLICY.route,
-      isIndexable: legalPagesVisible(),
-    },
+    route: { kind: 'resolved', canonical: CREDITS_POLICY.route, isIndexable: false },
   });
 }
 

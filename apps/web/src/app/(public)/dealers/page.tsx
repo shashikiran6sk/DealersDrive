@@ -134,8 +134,7 @@ export default async function DealerDirectoryPage({
       </div>
 
       <p className="mb-[20px] mt-[8px] max-w-[62ch] text-[14px] leading-[1.6] ink-muted">
-        Look for the Dealer Verified badge for a reviewed business and representative. Verification
-        does not certify every vehicle’s condition or ownership. Enquiries go to the dealership.
+        {DEALERS_TEXT.intro}
       </p>
 
       <DirectoryFilters

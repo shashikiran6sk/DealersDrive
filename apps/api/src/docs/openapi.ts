@@ -351,8 +351,8 @@ ${DEALER_PERMISSION_TABLE}
 `.trim();
 
 const DESCRIPTION = `
-The REST API behind Dealers-Drive — a B2B2C used-car marketplace for Tamil Nadu, where
-verified dealers list their inventory and buyers browse it without an account.
+The REST API behind Dealers-Drive — a B2B2C used-car marketplace for India, where
+independent dealers list their inventory and buyers browse it without an account.
 
 **This reference is generated from the code.** Every schema below is converted from
 \`@dealers-drive/contracts\`, the same Zod schemas the API validates requests with and the web

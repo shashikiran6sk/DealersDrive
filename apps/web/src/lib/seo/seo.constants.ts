@@ -10,7 +10,7 @@ export const TITLE_SEPARATOR = ' | ';
 
 export const TITLE_TEMPLATE = `%s${TITLE_SEPARATOR}${SITE_NAME}`;
 
-export const HOME_TITLE = `${SITE_NAME}${TITLE_SEPARATOR}Used Cars from Verified Independent Dealers`;
+export const HOME_TITLE = `${SITE_NAME}${TITLE_SEPARATOR}Used Cars from Independent Dealers`;
 
 export const SITE_DESCRIPTION =
   'Browse used cars from independent dealers on Dealers-Drive. Search by brand, model and district, and enquire directly with the dealership advertising the car.';

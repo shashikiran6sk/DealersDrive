@@ -15,8 +15,8 @@ const COPY = (
     <div className="eyebrow mb-4">Independent dealers · one trusted platform</div>
     <h1 className="text-[56px] leading-none tracking-[-0.05em]">Find your perfect car</h1>
     <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.75] ink-secondary">
-      Used cars from independent dealerships across Tamil Nadu. Reviewed before they go live, priced
-      by the dealer.
+      Used cars from independent dealerships across India. Reviewed before they go live, priced by
+      the dealer.
     </p>
   </>
 );
@@ -121,6 +121,21 @@ export const WithSearchAndShortcuts: Story = {
 };
 
 export const NoPhotograph: Story = { args: { image: null } };
+
+export const PhotographFailsToLoad: Story = {
+  args: {
+    image: {
+      src: 'https://media.invalid/missing-hero.webp',
+      alt: 'A photograph that never arrives',
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(canvas.getByRole('img')).toHaveAttribute('src', HOME_HERO_IMAGE.src),
+    );
+  },
+};
 
 export const PhoneWidth: Story = {
   parameters: { viewport: { defaultViewport: 'mobile' } },

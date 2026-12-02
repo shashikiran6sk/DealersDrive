@@ -24,6 +24,20 @@ rather than `/dealer`, which only redirected a signed-out visitor to sign-in;
 a signed-in dealer asking for the Dealer tab is still sent to their console by
 the shared destination resolver, so neither header nor footer has to guess.
 
+### `FOOTER_TEXT.trust` · `FOOTER_TEXT.dealerNote`
+
+**Verification is a badge, not a gate.** A dealership can list before it is
+verified; completing verification earns the Dealer Verified badge, and that is
+all it means. The footer used to say documents were "checked before a
+dealership can list" and that the badge "follows a business and representative
+review", which read as a promise that every dealer had been vetted. The same
+correction runs through the `/dealers` and `/cars` meta descriptions, the
+`/dealers` introduction, the car page's dealer card, the journey section and
+`HOME_TITLE` — none of them may say or imply that every dealer is verified. A
+sentence about one dealership that _is_ verified (the dealer page's
+description, the car page's "a verified dealership") stays, because it is
+conditional on the badge.
+
 ## `apps/web/src/components/layout/customer-footer/customer-footer.tsx`
 
 ### `export function CustomerFooter({ social, supportEmail, supportPhone }: CustomerFooterProps)`
