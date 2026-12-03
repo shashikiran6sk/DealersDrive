@@ -24,15 +24,15 @@ footage.
 
 ### Assets — always from the repo, never redrawn
 
-| Use                     | File                                                            |
-| ----------------------- | --------------------------------------------------------------- |
-| DD mark on dark ground  | `apps/web/public/brand/dd-icon-white.svg`                       |
-| DD mark on light ground | `apps/web/public/brand/dd-icon-black.svg`                       |
-| Wordmark, dark ground   | `apps/web/public/brand/dealersdrive-wordmark-white.svg`         |
-| Wordmark, light ground  | `apps/web/public/brand/dealersdrive-wordmark-black.svg`         |
-| Rounded app tile        | `apps/web/public/brand/dd-icon-v2-512.png`                      |
-| Brand font (Manrope)    | `apps/web/src/lib/fonts/manrope-variable.woff2`                 |
-| Brand line              | "Used cars from verified dealers" (the site's own social image) |
+| Use                     | File                                                    |
+| ----------------------- | ------------------------------------------------------- |
+| DD mark on dark ground  | `apps/web/public/brand/dd-icon-white.svg`               |
+| DD mark on light ground | `apps/web/public/brand/dd-icon-black.svg`               |
+| Wordmark, dark ground   | `apps/web/public/brand/dealersdrive-wordmark-white.svg` |
+| Wordmark, light ground  | `apps/web/public/brand/dealersdrive-wordmark-black.svg` |
+| Rounded app tile        | `apps/web/public/brand/dd-icon-v2-512.png`              |
+| Brand font (Manrope)    | `apps/web/src/lib/fonts/manrope-variable.woff2`         |
+| Brand line              | "Used cars from local dealers across Tamil Nadu"        |
 
 The mark and wordmark are never recoloured, stretched, outlined or given
 effects other than opacity, scale and position. Keep clear space of at least
@@ -237,7 +237,7 @@ Each theme lists where it came from (S-numbers, §10) and what it needs.
 - **Look:** one car, slow camera moves (Ken Burns on photos), detail shots
   (badge, tail lamp, steering wheel, seat), a large title and a small
   subtitle, loop back to the profile shot.
-- **Use for:** a featured car from a verified dealer, nostalgia posts
+- **Use for:** a featured car from a Dealers Drive dealer, nostalgia posts
   (Maruti 800, Ambassador, Premier Padmini), "car of the week".
 - **Needs:** real photos of the car (a dealer's listing photos with
   permission), or generated 3D footage.
@@ -319,9 +319,12 @@ part.
   the used-car inspection checklist" (from S14's funnel).
 - **Share-to**: "Send this to the friend who coasts in neutral downhill."
 - **Opinion question**: "Team petrol or team diesel? Tell me in the comments."
-- **Marketplace**: "Browse used cars from verified dealers at
+- **Marketplace**: "Browse used cars from local dealers at
   dealers-drive.com" — only on reels about buying or selling.
 - One CTA per reel. Put it on screen as text, not only in the voiceover.
+- Never call Dealers Drive dealers "verified" as a group. Dealers are approved
+  without document checks; only a dealer who has uploaded documents carries the
+  Verified badge. "Verified" may describe that one dealer, never the platform.
 
 ---
 
@@ -366,6 +369,7 @@ off: most viewers start muted.
 - [ ] No manufacturer logos or badges, no other channel's characters or names
 - [ ] Every number is ours, simplified and labelled so, or shown with a source
 - [ ] One CTA, on screen
+- [ ] No "verified dealers" claim about the platform as a whole
 - [ ] 1080 × 1920, 30 fps, H.264, under 90 s; first frame works as the cover
 
 ---

@@ -21,8 +21,11 @@
       }
       #tag {
         position: absolute;
-        width: 100%;
-        top: 1050px;
+        left: 50%;
+        width: 760px;
+        transform: translateX(-50%);
+        top: 1040px;
+        line-height: 1.3;
         text-align: center;
         font-weight: 600;
         font-size: 44px;
@@ -31,7 +34,7 @@
       #site {
         position: absolute;
         width: 100%;
-        top: 1130px;
+        top: 1190px;
         text-align: center;
         font-weight: 700;
         font-size: 36px;
@@ -41,7 +44,7 @@
       #follow {
         position: absolute;
         left: 50%;
-        top: 1250px;
+        top: 1300px;
         transform: translateX(-50%);
         background: #fff;
         color: var(--ground-dark);
@@ -54,7 +57,7 @@
   <body>
     <img id="mark" src="../../../apps/web/public/brand/dd-icon-white.svg" alt="" />
     <img id="word" src="../../../apps/web/public/brand/dealersdrive-wordmark-white.svg" alt="" />
-    <div id="tag">Used cars from verified dealers</div>
+    <div id="tag">Used cars from local dealers<br />across Tamil Nadu</div>
     <div id="site">www.dealers-drive.com</div>
     <div id="follow" class="pill">Follow for more</div>
     <script>
@@ -76,10 +79,10 @@
         el('mark').style.transform = `translateX(-50%) scale(${0.7 + 0.3 * a})`;
         el('word').style.opacity = b;
         el('word').style.transform = `translateX(-50%) translateY(${40 * (1 - b)}px)`;
-        for (const id of ['tag', 'site']) {
-          el(id).style.opacity = c;
-          el(id).style.transform = `translateY(${30 * (1 - c)}px)`;
-        }
+        el('tag').style.opacity = c;
+        el('tag').style.transform = `translateX(-50%) translateY(${30 * (1 - c)}px)`;
+        el('site').style.opacity = c;
+        el('site').style.transform = `translateY(${30 * (1 - c)}px)`;
         el('follow').style.opacity = d;
         el('follow').style.transform = `translateX(-50%) scale(${0.9 + 0.1 * d})`;
       };
