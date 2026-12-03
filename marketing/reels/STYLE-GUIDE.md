@@ -32,7 +32,7 @@ footage.
 | Wordmark, light ground  | `apps/web/public/brand/dealersdrive-wordmark-black.svg` |
 | Rounded app tile        | `apps/web/public/brand/dd-icon-v2-512.png`              |
 | Brand font (Manrope)    | `apps/web/src/lib/fonts/manrope-variable.woff2`         |
-| Brand line              | "Used cars from local dealers across Tamil Nadu"        |
+| Brand line              | "Discover. Connect. Drive."                             |
 
 The mark and wordmark are never recoloured, stretched, outlined or given
 effects other than opacity, scale and position. Keep clear space of at least
@@ -44,7 +44,7 @@ half the mark's height around them.
   `dealers-drive.com` (or the Instagram handle) at 55 % opacity, bottom centre,
   above the Instagram UI (`.watermark` in `kit/brand.css`).
 - **End card**, every reel, 2.5–3 s: `kit/end-card.html`. Mark, wordmark, brand
-  line, website, "Follow for more". Change the button text with
+  line (its three words land one after another), website, "Follow for more". Change the button text with
   `--query "cta=Comment CHECKLIST"` when the reel ends on a comment keyword.
 - **Mid-roll follow pill** (optional), at about 60 % of the runtime: the DD
   tile, "Dealers Drive", a "+". It slides in for 2 s and out again.
