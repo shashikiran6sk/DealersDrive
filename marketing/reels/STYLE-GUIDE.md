@@ -253,6 +253,21 @@ Each theme lists where it came from (S-numbers, §10) and what it needs.
   a 3D tool. **Ask before using credits**; otherwise fall back to T4 with flat
   cutaways.
 
+### T11 — Guess the winner _(race)_ — template
+
+- **From:** our own _The fight for 2nd position_ reel (November 2026 customer
+  sales), built on T1 and T3.
+- **Look:** a title hook ("THE FIGHT FOR / **2ND** / POSITION"), three identical
+  white top-down cars with a "?" over each, a race narrated with last year's
+  figures (shown in grey under each car), and only the winner turning amber at
+  the line while its number counts in.
+- **Use for:** any "who sold / scored / grew the most" comparison of two to four
+  brands or models: monthly sales, segment leaders, EV share.
+- **Needs:** in-house. A ready template with its own voiceover and cover
+  scripts: `marketing/reels/templates/guess-the-winner/`.
+- **Rules:** mid-race lead changes are only for suspense and must follow the
+  narration; the finishing order and gaps are always the real figures.
+
 ---
 
 ## 5. Choosing a theme for a script
@@ -268,6 +283,7 @@ Each theme lists where it came from (S-numbers, §10) and what it needs.
 | Market news, prices, rankings, marketplace data  | T7 Editorial list           | C4            |
 | No voiceover, music-led                          | T8 Map or T9 Portrait       | none          |
 | Needs to look photoreal and credits are approved | T10 3D                      | C1            |
+| A head-to-head of figures: who sold the most     | T11 Guess the winner        | C1, few words |
 
 When two fit, prefer the darker theme (T1, T2, T4): it is closest to the brand.
 Vary the theme across the week so the grid does not repeat.
@@ -352,10 +368,37 @@ Join a scene and the end card with ffmpeg's concat demuxer.
 
 ### Audio
 
-Voiceover and music are added in Instagram's editor unless a voiceover file is
-supplied. Time the visuals to the script at 2.5 words per second, leave 0.3 s of
-silence before the end card, and keep on-screen text readable with the sound
-off: most viewers start muted.
+Time the visuals to the script at 2.5 words per second and keep on-screen text
+readable with the sound off: most viewers start muted. Music is added in
+Instagram's editor, kept at 20–30 % under a voice.
+
+**Voiceover.** The page's voice is ElevenLabs "Jessica" at speed 1.1:
+
+- Generate the script as **one take** (or as few as possible): sentences
+  generated one by one and joined with fixed gaps sound artificial.
+- Request word timestamps (`/with-timestamps`) and drive the animation from
+  them, rather than guessing times.
+- Shorten every pause longer than about 0.3 s; a reel should have no silence
+  between sentences. Fill action (a race, a reveal) with narration, not silence.
+- No sound effects under the voice unless asked: low "hits" read as bumps.
+- Spoken numbers may be rounded ("sixty-six thousand one hundred"); the screen
+  shows the exact figure.
+- The ElevenLabs free plan has no commercial licence, cannot use library voices
+  (including Indian English ones) through the API, and asks for credit.
+
+`templates/guess-the-winner/voiceover.mjs` does all of this for that template
+and is the pattern to copy for others.
+
+### Templates
+
+A template is a scene plus scripts that turn a small `config.js` into a reel and
+its cover. Templates live in `marketing/reels/templates/<name>/`, each with a
+README. Work happens in a folder outside the repository; only the template is
+committed.
+
+| Template           | Theme | For                                   |
+| ------------------ | ----- | ------------------------------------- |
+| `guess-the-winner` | T11   | Head-to-head figures with a race hook |
 
 ---
 
@@ -367,7 +410,10 @@ off: most viewers start muted.
 - [ ] Manrope only; no text in the top 220 px, bottom 420 px or right 140 px
 - [ ] Left-hand traffic, km/h, ₹, litres
 - [ ] No manufacturer logos or badges, no other channel's characters or names
-- [ ] Every number is ours, simplified and labelled so, or shown with a source
+- [ ] Every number is ours, simplified and labelled so, or its source is in the
+      post's caption (the video carries no source credit)
+- [ ] Voice: one continuous take, no gap longer than about 0.3 s, plan licence
+      checked
 - [ ] One CTA, on screen
 - [ ] No "verified dealers" claim about the platform as a whole
 - [ ] 1080 × 1920, 30 fps, H.264, under 90 s; first frame works as the cover

@@ -16,6 +16,9 @@ in full first; this skill is only the order of work.
    say so and ask before spending credits on a generation service. Offer the
    in-house fallback.
 
+3. If a template in `marketing/reels/templates/` fits (§8 of the guide), use it:
+   its README is the whole procedure, and the steps below are already built in.
+
 ## 2. Plan
 
 Write a beat sheet: hook, setup, mechanism, proof, rule, CTA, end card (§3).

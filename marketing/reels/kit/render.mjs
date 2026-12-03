@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import { loadPlaywright } from './browser.mjs';
 
 const USAGE =
   'usage: node render.mjs <scene.html> <out.mp4> [--seconds N] [--fps 30] [--query "a=b&c=d"] [--audio track.mp3]';
@@ -20,23 +21,6 @@ function parseArgs(argv) {
     else throw new Error(`unknown option --${key}\n${USAGE}`);
   }
   return options;
-}
-
-function loadPlaywright() {
-  const require = createRequire(import.meta.url);
-  const candidates = ['playwright', ...(process.env.NODE_PATH ?? '').split(':').filter(Boolean)];
-  for (const candidate of candidates) {
-    try {
-      return candidate === 'playwright'
-        ? require('playwright')
-        : require(join(candidate, 'playwright'));
-    } catch {
-      continue;
-    }
-  }
-  throw new Error(
-    'playwright is not installed: npm i -g playwright && npx playwright install chromium',
-  );
 }
 
 async function main() {
