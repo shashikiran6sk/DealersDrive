@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dealers Drive reel end card</title>
+    <link rel="stylesheet" href="brand.css" />
+    <style>
+      #mark {
+        position: absolute;
+        left: 50%;
+        top: 640px;
+        width: 260px;
+        transform: translateX(-50%);
+      }
+      #word {
+        position: absolute;
+        left: 50%;
+        top: 900px;
+        width: 700px;
+        transform: translateX(-50%);
+      }
+      #tag {
+        position: absolute;
+        width: 100%;
+        top: 1050px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 44px;
+        color: var(--grey);
+      }
+      #site {
+        position: absolute;
+        width: 100%;
+        top: 1130px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 36px;
+        color: #fff;
+        letter-spacing: 0.02em;
+      }
+      #follow {
+        position: absolute;
+        left: 50%;
+        top: 1250px;
+        transform: translateX(-50%);
+        background: #fff;
+        color: var(--ground-dark);
+        border-color: #fff;
+        font-size: 34px;
+        padding: 18px 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <img id="mark" src="../../../apps/web/public/brand/dd-icon-white.svg" alt="" />
+    <img id="word" src="../../../apps/web/public/brand/dealersdrive-wordmark-white.svg" alt="" />
+    <div id="tag">Used cars from verified dealers</div>
+    <div id="site">www.dealers-drive.com</div>
+    <div id="follow" class="pill">Follow for more</div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      if (params.get('handle')) document.getElementById('site').textContent = params.get('handle');
+      if (params.get('cta')) document.getElementById('follow').textContent = params.get('cta');
+
+      const clamp = (x) => Math.min(Math.max(x, 0), 1);
+      const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+      const el = (id) => document.getElementById(id);
+
+      window.duration = 3;
+      window.seek = (t) => {
+        const a = ease(t / 0.6);
+        const b = ease((t - 0.35) / 0.6);
+        const c = ease((t - 0.8) / 0.6);
+        const d = ease((t - 1.2) / 0.5);
+        el('mark').style.opacity = a;
+        el('mark').style.transform = `translateX(-50%) scale(${0.7 + 0.3 * a})`;
+        el('word').style.opacity = b;
+        el('word').style.transform = `translateX(-50%) translateY(${40 * (1 - b)}px)`;
+        for (const id of ['tag', 'site']) {
+          el(id).style.opacity = c;
+          el(id).style.transform = `translateY(${30 * (1 - c)}px)`;
+        }
+        el('follow').style.opacity = d;
+        el('follow').style.transform = `translateX(-50%) scale(${0.9 + 0.1 * d})`;
+      };
+      window.seek(0);
+    </script>
+  </body>
+</html>
