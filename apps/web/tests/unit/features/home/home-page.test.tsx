@@ -105,11 +105,11 @@ describe('the homepage reads', () => {
     expect(vehicleReads().sort()).toEqual(
       [
         '/v1/vehicles?limit=10',
-        '/v1/vehicles?bodyType=suv&limit=3',
-        '/v1/vehicles?transmission=automatic&limit=3',
-        '/v1/vehicles?maxPrice=100000000&sort=price_asc&limit=3',
-        '/v1/vehicles?bodyType=muv&limit=3',
-        '/v1/vehicles?maxKm=100000&limit=3',
+        '/v1/vehicles?bodyType=suv&limit=12',
+        '/v1/vehicles?transmission=automatic&limit=12',
+        '/v1/vehicles?maxPrice=100000000&sort=price_asc&limit=12',
+        '/v1/vehicles?bodyType=muv&limit=12',
+        '/v1/vehicles?maxKm=50000&limit=12',
       ].sort(),
     );
   });
@@ -134,7 +134,7 @@ describe('the hero', () => {
       ['Automatic', '/cars?transmission=automatic'],
       ['Under ₹10L', '/cars?maxPrice=100000000&sort=price_asc'],
       ['Family cars', '/cars?bodyType=muv'],
-      ['Low km', '/cars?maxKm=100000'],
+      ['Low km', '/cars?maxKm=50000'],
     ] as const) {
       expect(shortcuts.getByRole('link', { name })).toHaveAttribute('href', href);
     }
@@ -208,6 +208,22 @@ describe('the category deck', () => {
     expect(suvs.getByRole('link', { name: /Creta suv-0/ })).toHaveAttribute('href', '/car/suv-0');
     expect(suvs.getByRole('link', { name: /Creta suv-2/ })).toHaveAttribute('href', '/car/suv-2');
     expect(suvs.getByText('Underbody condition, tyre wear')).toBeInTheDocument();
+  });
+
+  it('leads each category with a different car when one car fits them all', async () => {
+    const shared = card('evoque', { title: '2016 Land Rover Range Rover Evoque' });
+    serve((path) =>
+      path === '/v1/vehicles?limit=10' ? response([shared]) : response([shared, ...cards(path, 3)]),
+    );
+    render(await HomePage());
+
+    const leads = HOME_CATEGORIES.map((entry) =>
+      category(entry.title)
+        .getAllByRole('link', { name: /\d{4} / })[0]
+        ?.getAttribute('href'),
+    );
+    expect(new Set(leads).size).toBe(HOME_CATEGORIES.length);
+    expect(leads.filter((href) => href === '/car/evoque')).toHaveLength(1);
   });
 
   it('keeps an empty category, says so, and sends the buyer to every car instead', async () => {

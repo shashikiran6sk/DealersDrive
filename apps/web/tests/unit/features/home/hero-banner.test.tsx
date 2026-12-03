@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { HeroBanner, heroImageFrom, HOME_HERO_IMAGE } from '@/features/home/hero-banner';
@@ -54,6 +54,58 @@ describe('HeroBanner', () => {
     const photo = screen.getByRole('img');
     expect(photo).toHaveAttribute('src', '/images/home-hero.webp');
     expect(photo.getAttribute('alt')?.length).toBeGreaterThan(10);
+  });
+});
+
+/**
+ * A photograph that fails to load falls back rather than showing the browser's
+ * broken-image icon: an operator's photograph to the committed one, the
+ * committed one to a second try, and that to the frame's dark ground.
+ */
+describe('HeroBanner when the photograph does not load', () => {
+  const FESTIVE = { src: 'https://media.example.org/diwali.webp', alt: 'Festive showroom' };
+
+  function photo() {
+    return screen.getByRole('img');
+  }
+
+  it('falls back from a configured photograph to the committed one, with its description', () => {
+    render(
+      <HeroBanner image={FESTIVE}>
+        <p>copy</p>
+      </HeroBanner>,
+    );
+
+    fireEvent.error(photo());
+
+    expect(photo()).toHaveAttribute('src', HOME_HERO_IMAGE.src);
+    expect(photo()).toHaveAccessibleName(HOME_HERO_IMAGE.alt);
+  });
+
+  it('tries the committed photograph once more before giving up', () => {
+    render(
+      <HeroBanner image={HOME_HERO_IMAGE}>
+        <p>copy</p>
+      </HeroBanner>,
+    );
+
+    fireEvent.error(photo());
+
+    expect(photo()).toHaveAttribute('src', `${HOME_HERO_IMAGE.src}?retry=1`);
+  });
+
+  it('draws the plain ground, and no broken image, when every source fails', () => {
+    const { container } = render(
+      <HeroBanner image={FESTIVE}>
+        <p>copy</p>
+      </HeroBanner>,
+    );
+
+    fireEvent.error(photo());
+    fireEvent.error(photo());
+    fireEvent.error(photo());
+
+    expect(container.querySelector('img')).toBeNull();
   });
 });
 

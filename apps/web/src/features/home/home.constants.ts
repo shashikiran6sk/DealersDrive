@@ -28,6 +28,8 @@ export const RECENT_ROW_COUNT = 4;
 
 export const CATEGORY_CAR_COUNT = 3;
 
+export const CATEGORY_POOL_SIZE = 12;
+
 export const HOME_SEARCH_PATH = '/cars';
 
 export const HOME_CATEGORIES: readonly HomeCategory[] = [
@@ -105,17 +107,17 @@ export const HOME_CATEGORIES: readonly HomeCategory[] = [
     title: 'Low kilometres',
     shortLabel: 'Low km',
     icon: 'odometer',
-    params: { maxKm: '100000' },
+    params: { maxKm: '50000' },
     description:
-      'Driven less than 1,00,000 km. Less wear on the engine, clutch and suspension, and more years of driving left.',
+      'Driven less than 50,000 km. Less wear on the engine, clutch and suspension, and more years of driving left.',
     facts: [
-      { label: 'Distance', value: 'Under 1,00,000 km' },
+      { label: 'Distance', value: 'Under 50,000 km' },
       { label: 'Best for', value: 'Keeping the car longer' },
       { label: 'Look for', value: 'Service record that matches the odometer' },
     ],
     browseLabel: 'Browse low-kilometre cars',
     emptyMessage:
-      'No cars under 1,00,000 km are listed right now. New cars go live as dealers add them.',
+      'No cars under 50,000 km are listed right now. New cars go live as dealers add them.',
     featured: true,
   },
 ];
@@ -125,7 +127,7 @@ export const RECENT_ROW_ID = 'home-recent';
 export const HOME_TEXT = {
   eyebrow: 'Independent dealers · one trusted platform',
   title: 'Find your perfect car',
-  lede: 'Used cars from independent dealerships across Tamil Nadu. Reviewed before they go live, priced by the dealer.',
+  lede: 'Used cars from independent dealerships across India. Reviewed before they go live, priced by the dealer.',
   recentTitle: 'Recently added',
   viewAll: 'View all →',
   discoveryLabel: 'Cars on Dealers-Drive now',

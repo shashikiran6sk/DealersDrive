@@ -14,20 +14,20 @@ what the page already says. Everything below is one of those four.
 
 ## 1. The public surface
 
-| Route                      | Rendering                  | Indexable                                      | In the sitemap                     |
-| -------------------------- | -------------------------- | ---------------------------------------------- | ---------------------------------- |
-| `/`                        | ISR, 60 s                  | yes                                            | yes                                |
-| `/cars`                    | dynamic                    | the base, each district, plain later pages     | the base and each stocked district |
-| `/car/[slug]`              | ISR, 60 s, tag-revalidated | ACTIVE and RESERVED; every other state 404s    | ACTIVE and RESERVED                |
-| `/dealers`                 | dynamic                    | the base, each district, plain later pages     | the base and each district         |
-| `/dealers/[slug]`          | ISR, 60 s, tag-revalidated | an ACTIVE dealership with an available car     | the same                           |
-| `/used-cars/[...segments]` | dynamic                    | from two available cars, behind a switch (§8a) | the same, behind the switch        |
-| `/contact`                 | ISR, 10 min                | yes                                            | yes                                |
-| `/terms`, `/privacy`       | static                     | yes, once the legal v1 pages are published     | the same                           |
-| `/support`                 | 308 → `/contact`           | —                                              | no                                 |
-| `/login`                   | dynamic                    | `noindex, follow`                              | no                                 |
-| `/saved`, `/enquiries`     | dynamic, signed in         | `noindex, nofollow`                            | no                                 |
-| `/dealer/**`, `/admin/**`  | dynamic, signed in         | `noindex, nofollow`                            | no                                 |
+| Route                                        | Rendering                  | Indexable                                      | In the sitemap                     |
+| -------------------------------------------- | -------------------------- | ---------------------------------------------- | ---------------------------------- |
+| `/`                                          | ISR, 60 s                  | yes                                            | yes                                |
+| `/cars`                                      | dynamic                    | the base, each district, plain later pages     | the base and each stocked district |
+| `/car/[slug]`                                | ISR, 60 s, tag-revalidated | ACTIVE and RESERVED; every other state 404s    | ACTIVE and RESERVED                |
+| `/dealers`                                   | dynamic                    | the base, each district, plain later pages     | the base and each district         |
+| `/dealers/[slug]`                            | ISR, 60 s, tag-revalidated | an ACTIVE dealership with an available car     | the same                           |
+| `/used-cars/[...segments]`                   | dynamic                    | from two available cars, behind a switch (§8a) | the same, behind the switch        |
+| `/contact`                                   | ISR, 10 min                | yes                                            | yes                                |
+| `/terms`, `/privacy`, `/credits-and-refunds` | static                     | `noindex, follow` (§5a)                        | no                                 |
+| `/support`                                   | 308 → `/contact`           | —                                              | no                                 |
+| `/login`                                     | dynamic                    | `noindex, follow`                              | no                                 |
+| `/saved`, `/enquiries`                       | dynamic, signed in         | `noindex, nofollow`                            | no                                 |
+| `/dealer/**`, `/admin/**`                    | dynamic, signed in         | `noindex, nofollow`                            | no                                 |
 
 Every public page is a server component that fetches its own data before it
 renders, so the title, the heading, the price, the specifications, the dealer
@@ -79,7 +79,7 @@ parent's `openGraph` object rather than merging it.
 **Titles** read `<page> | Dealers-Drive`: `Used Cars for Sale`, `Used Cars in
 Vellore`, `Used 2022 Maruti Suzuki Brezza ZXI for Sale in Mangalagiri`, `Adoni Motor Traders —
 Used Car Dealer in Adoni` (the API composes the dealer's, `seo.title`). The home
-page is `Dealers-Drive | Used Cars from Verified Independent Dealers`. The brand
+page is `Dealers-Drive | Used Cars from Independent Dealers`. The brand
 is always `Dealers-Drive`.
 
 **Robots.** An indexable page is `index, follow, max-image-preview:large`. There
@@ -153,9 +153,9 @@ or sorted portfolio is `noindex, follow`, canonical to `/dealers/[slug]`.
 
 **`/sitemap.xml`** (`app/sitemap.ts`, built by `lib/seo/sitemap.ts`) lists:
 
-1. `/`, `/cars`, `/dealers`, `/contact`, and `/terms` and `/privacy` once the
-   legal pages are visible — no `lastmod`; a static page has no honest
-   last-changed time and "now" is a lie.
+1. `/`, `/cars`, `/dealers` and `/contact` — no `lastmod`; a static page has
+   no honest last-changed time and "now" is a lie. The policies are not listed
+   (§5a).
 2. The district landing pages above.
 3. With `feature.seoLandingPages` on, every SEO landing page (§8a) with two
    available cars or more, dated by the newest change to one of its cars.
@@ -197,6 +197,30 @@ Sitemap: https://www.dealers-drive.com/sitemap.xml
 **not** disallowed: they carry `noindex`, and a crawler that may not fetch a page
 never sees that. `/_next/` and the media host are not blocked — a page whose
 CSS, script or photographs are blocked cannot be rendered or shown in Images.
+
+### 5a. The policies are `noindex`
+
+`/terms`, `/privacy` and `/credits-and-refunds` carry `noindex, follow` and are
+left out of the sitemap, by the product owner's decision: a search result for
+a policy sends nobody to a car. They keep
+their canonical and stay linked from the footer, and — like `/login` — they
+are **not** disallowed in `robots.txt`, so a crawler can still read the
+`noindex`.
+
+**Removing copies already in Google.** The tag removes a page only when Google
+next crawls it. To hurry that along, in Search Console for the
+`www.dealers-drive.com` property:
+
+1. **URL Inspection** each policy URL. Once the deploy is live it reports
+   _Excluded by ‘noindex’ tag_; press **Request indexing** so Google re-crawls
+   it now rather than on its own schedule.
+2. For an immediate effect, **Indexing → Removals → New request → Temporarily
+   remove URL** for each one. That hides it from results within about a day for
+   roughly six months; by then the recrawl has dropped it for good.
+3. **Sitemaps** — resubmit `sitemap.xml`, which no longer lists them.
+
+Do not add them to `robots.txt` to "help": a blocked URL can stay indexed, with
+no snippet, indefinitely.
 
 Outside production (§2) robots.txt is `Disallow: /` with no sitemap.
 

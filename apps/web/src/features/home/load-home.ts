@@ -9,11 +9,12 @@ import type { HomeCategoryView } from './category-deck/category-deck.types';
 import type { MakeLink } from './makes-strip/makes-strip.types';
 import {
   CATEGORY_CAR_COUNT,
+  CATEGORY_POOL_SIZE,
   HOME_CATEGORIES,
   HOME_SEARCH_PATH,
   RECENT_CAR_COUNT,
 } from './home.constants';
-import { categoryHref } from './utils';
+import { categoryHref, spreadCategoryCars } from './utils';
 
 export interface HomeInventory {
   recent: VehicleCardDto[];
@@ -37,11 +38,12 @@ export async function loadHomeInventory(): Promise<HomeInventory> {
       ...HOME_CATEGORIES.map((category) =>
         apiGetParsed(
           PublicVehiclesResponse,
-          `/v1/vehicles${qs({ ...category.params, limit: CATEGORY_CAR_COUNT })}`,
+          `/v1/vehicles${qs({ ...category.params, limit: CATEGORY_POOL_SIZE })}`,
           READ,
         ),
       ),
     ]);
+    const spread = spreadCategoryCars(categories.map(availableOnly), CATEGORY_CAR_COUNT);
     return {
       recent: availableOnly(recent),
       makes: (recent?.facets.brands ?? []).map((brand) => ({
@@ -51,7 +53,7 @@ export async function loadHomeInventory(): Promise<HomeInventory> {
       categories: HOME_CATEGORIES.map((category, index) => ({
         ...category,
         href: categoryHref(category),
-        cars: availableOnly(categories[index]),
+        cars: spread[index] ?? [],
       })),
       unavailable: false,
     };

@@ -50,7 +50,7 @@ describe('the sentence the marketplace rests on', () => {
     renderFooter();
 
     expect(
-      screen.getByText(/Dealer Verified badge follows a business and representative review/i),
+      screen.getByText(/Dealerships that complete verification carry the Dealer Verified badge/i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
