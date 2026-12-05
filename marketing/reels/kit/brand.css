@@ -1,0 +1,115 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('../../../apps/web/src/lib/fonts/manrope-variable.woff2') format('woff2');
+  font-weight: 200 800;
+}
+
+:root {
+  --ground-dark: #0c0c0b;
+  --ground-dark-2: #151514;
+  --ground-dark-3: #1d1d1b;
+  --ground-light: #f7f7f5;
+  --page: #ffffff;
+  --ink: #171716;
+  --ink-2: #56534e;
+  --ink-3: #6f6d68;
+  --rule-dark: #2c2c2a;
+  --rule-light: #e4e3df;
+  --grey: #c9c7c1;
+
+  --signal: #f5a524;
+  --clear: #4fd1c5;
+  --alert: #f0443a;
+  --go: #34c77b;
+  --dd-blue: #315cf5;
+
+  --safe-top: 220px;
+  --safe-bottom: 420px;
+  --safe-side: 72px;
+  --safe-right: 140px;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  font-family: 'Manrope', Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  background: var(--ground-dark);
+  color: #fff;
+}
+
+body.light {
+  background: var(--ground-light);
+  color: var(--ink);
+}
+
+.headline {
+  font-weight: 800;
+  font-size: 96px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.caption {
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1.15;
+}
+
+.caption .on {
+  background: var(--signal);
+  color: var(--ground-dark);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+}
+
+.watermark {
+  position: absolute;
+  left: 50%;
+  bottom: 300px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0.55;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+.watermark img {
+  height: 30px;
+}

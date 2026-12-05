@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Car of the week — reel template</title>
+    <style>
+      @font-face {
+        font-family: 'Playfair';
+        src: url('fonts/playfair-display-latin-700-normal.woff2') format('woff2');
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: 'Playfair';
+        src: url('fonts/playfair-display-latin-400-normal.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'Manrope';
+        src: url('../../../../apps/web/src/lib/fonts/manrope-variable.woff2') format('woff2');
+        font-weight: 200 800;
+      }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f6f6f6;
+      }
+      .abs {
+        position: absolute;
+      }
+      .shot {
+        inset: 0;
+        overflow: hidden;
+        background: #f6f6f6;
+        display: none;
+      }
+      .shot img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+      }
+      #title {
+        left: 0;
+        width: 1080px;
+        top: 1290px;
+        text-align: center;
+        color: #171716;
+      }
+      #title .s {
+        font-family: 'Playfair';
+        font-weight: 400;
+        font-size: 44px;
+        color: #8a6a12;
+        letter-spacing: 0.04em;
+      }
+      #title .b {
+        font-family: 'Playfair';
+        font-weight: 700;
+        font-size: 190px;
+        line-height: 1;
+        margin-top: 4px;
+        letter-spacing: -0.01em;
+      }
+      #wm {
+        left: 50%;
+        bottom: 300px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: rgba(246, 246, 246, 0.9);
+        color: #56534e;
+        font-family: 'Manrope';
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: 0.04em;
+      }
+      #wm img {
+        height: 28px;
+      }
+      #end {
+        inset: 0;
+        display: none;
+        background: #f6f6f6;
+        font-family: 'Manrope';
+        color: #171716;
+      }
+      #endCar {
+        position: absolute;
+        left: 40px;
+        top: 230px;
+        width: 1000px;
+      }
+      #endTxt {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        top: 1000px;
+        text-align: center;
+      }
+      #endTxt .k {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: #6f6d68;
+      }
+      #endTxt .p {
+        font-size: 132px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin-top: 6px;
+      }
+      #endTxt .m {
+        font-size: 34px;
+        font-weight: 700;
+        color: #56534e;
+        margin-top: 10px;
+      }
+      #buy {
+        position: absolute;
+        left: 90px;
+        width: 900px;
+        top: 1290px;
+        height: 340px;
+        border-radius: 36px;
+        background: #0c0c0b;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        padding: 0 40px;
+      }
+      #buy .qr {
+        width: 260px;
+        height: 260px;
+        border-radius: 18px;
+        background: #fff;
+        padding: 12px;
+        flex: none;
+      }
+      #buy .qr img {
+        width: 100%;
+        height: 100%;
+      }
+      #buy .t1 {
+        white-space: pre-line;
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      #buy .t2 {
+        white-space: pre-line;
+        font-size: 28px;
+        font-weight: 700;
+        color: #c9c7c1;
+        margin-top: 12px;
+        line-height: 1.35;
+      }
+      #buy .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 22px;
+      }
+      #buy .logo img {
+        height: 52px;
+      }
+      #buy .logo span {
+        font-size: 30px;
+        font-weight: 800;
+        color: #f5a524;
+        letter-spacing: 0.01em;
+      }
+
+      #hook {
+        left: 0;
+        width: 1080px;
+        top: 300px;
+        text-align: center;
+        font-family: 'Manrope';
+        color: #171716;
+      }
+      #hook .l1 {
+        font-size: 88px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      #hook .l2 {
+        font-size: 112px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+        margin-top: 8px;
+      }
+      #hook .l2 .hl {
+        background: #f5a524;
+        padding: 0 18px;
+        border-radius: 16px;
+      }
+      .chip {
+        font-family: 'Manrope';
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        padding: 16px 34px;
+        border-radius: 999px;
+        background: #0c0c0b;
+        color: #fff;
+        white-space: nowrap;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      }
+      .chip.amber {
+        background: #f5a524;
+        color: #0c0c0b;
+      }
+      #flash {
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shots"></div>
+    <div id="hook" class="abs">
+      <div class="l1"></div>
+      <div class="l2"><span class="pre"></span> <span class="hl"></span></div>
+    </div>
+    <div id="chips"></div>
+    <div id="title" class="abs">
+      <div class="s"></div>
+      <div class="b"></div>
+    </div>
+    <div id="end" class="abs">
+      <img id="endCar" alt="" />
+      <div id="endTxt">
+        <div class="k"></div>
+        <div class="p"></div>
+        <div class="m"></div>
+      </div>
+      <div id="buy">
+        <div class="qr"><img id="qrImg" alt="" /></div>
+        <div>
+          <div class="t1" id="qrTitle"></div>
+          <div class="t2" id="qrSub"></div>
+          <div class="logo">
+            <img src="../../../../apps/web/public/brand/dd-icon-white.svg" alt="" /><span
+              >dealers-drive.com</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="wm" class="abs">
+      <img src="../../../../apps/web/public/brand/dd-icon-black.svg" alt="" /><span
+        >dealers-drive.com</span
+      >
+    </div>
+    <div id="flash" class="abs"></div>
+    <script>
+      const WORK = new URLSearchParams(location.search).get('work') || '.';
+      document.write(`<script src="${WORK}/config.js"><\/script>`);
+    </script>
+    <script>
+      const R = window.REEL;
+      const clamp = (x) => Math.min(Math.max(x, 0), 1);
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const sm = (x) => {
+        x = clamp(x);
+        return x * x * (3 - 2 * x);
+      };
+      const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+      const back = (x) => {
+        x = clamp(x);
+        const c = 1.7;
+        return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
+      };
+      const $ = (id) => document.getElementById(id);
+      const photo = (i) => `${WORK}/photos/p${i}.webp`;
+
+      $('hook').querySelector('.l1').textContent = R.hook[0];
+      $('hook').querySelector('.pre').textContent = R.hook[1];
+      $('hook').querySelector('.hl').textContent = R.hook[2];
+      $('title').querySelector('.s').textContent = R.title.small;
+      $('title').querySelector('.b').textContent = R.title.big;
+      $('endTxt').querySelector('.k').textContent = R.priceLabel;
+      $('endTxt').querySelector('.p').textContent = R.price;
+      $('endTxt').querySelector('.m').textContent = R.specs;
+      $('qrTitle').textContent = R.qrTitle;
+      $('qrSub').textContent = R.qrSub;
+      $('endCar').src = photo(R.endPhoto);
+      $('qrImg').src = `${WORK}/qr.png`;
+
+      const shotsEl = $('shots');
+      R.shots.forEach((s, i) => {
+        const d = document.createElement('div');
+        d.className = 'abs shot';
+        d.id = 'shot' + i;
+        d.innerHTML = `<img src="${photo(s.photo)}" alt="">`;
+        shotsEl.appendChild(d);
+      });
+      const chipEls = R.chips.map((c) => {
+        const d = document.createElement('div');
+        d.className = `abs chip${c.amber ? ' amber' : ''}`;
+        d.textContent = c.text;
+        $('chips').appendChild(d);
+        return d;
+      });
+
+      window.duration = R.duration;
+      window.seek = (t) => {
+        R.shots.forEach((s, i) => {
+          const el = $('shot' + i);
+          const on = t >= s.t0 && t < s.t1;
+          el.style.display = on ? 'block' : 'none';
+          if (!on) return;
+          const img = el.querySelector('img');
+          const W = img.naturalWidth || 1600,
+            H = img.naturalHeight || 1200;
+          const k = clamp((t - s.t0) / (s.t1 - s.t0));
+          const e =
+            i === 0
+              ? sm(clamp((t - 0.2) / (s.t1 - s.t0 - 0.47)))
+              : 0.5 - 0.5 * Math.cos(Math.PI * k);
+          const fx = lerp(s.from.x, s.to.x, e) * W,
+            fy = lerp(s.from.y, s.to.y, e) * H;
+          const z = (lerp(s.from.w, s.to.w, e) * 1080) / W,
+            r = lerp(s.from.r, s.to.r, e);
+          const cy = (s.frameY || 0.5) * 1920;
+          img.style.transformOrigin = `${fx}px ${fy}px`;
+          img.style.transform = `translate(${540 - fx}px, ${cy - fy}px) scale(${z}) rotate(${r}deg)`;
+        });
+        const h1 = out((t - 0.12) / 0.25),
+          h2 = out((t - 0.7) / 0.25);
+        $('hook').style.opacity = t < R.drop ? 1 : 0;
+        const l1 = $('hook').querySelector('.l1'),
+          l2 = $('hook').querySelector('.l2');
+        l1.style.transform = `scale(${0.6 + 0.4 * back((t - 0.12) / 0.3)})`;
+        l1.style.opacity = h1;
+        l2.style.transform = `scale(${0.6 + 0.4 * back((t - 0.7) / 0.3)})`;
+        l2.style.opacity = h2;
+        const tk = sm((t - 1.4) / 0.6);
+        $('title').style.opacity = t < R.drop ? tk : 0;
+        $('title').style.filter = `blur(${(1 - tk) * 8}px)`;
+        $('title').style.transform = `translateY(${(1 - tk) * 20}px) scale(0.75)`;
+        R.chips.forEach((c, i) => {
+          const el = chipEls[i];
+          const on = t >= c.t0 && t < c.t1;
+          el.style.opacity = on ? 1 : 0;
+          el.style.left = `${c.x}px`;
+          el.style.top = `${c.y}px`;
+          el.style.transform = `scale(${0.4 + 0.6 * back((t - c.t0) / 0.22)}) rotate(${c.x > 400 ? 3 : -3}deg)`;
+        });
+        const e = t >= R.end;
+        $('end').style.display = e ? 'block' : 'none';
+        if (e) {
+          const k = t - R.end;
+          $('endCar').style.transform =
+            `scale(${lerp(0.9, 0.96, clamp(k / 3))}) translateY(${(1 - out(k / 0.5)) * -40}px)`;
+          $('endCar').style.opacity = out(k / 0.3);
+          const tx = $('endTxt');
+          tx.style.opacity = out((k - 0.3) / 0.3);
+          tx.style.transform = `translateY(${(1 - out((k - 0.3) / 0.35)) * 30}px) scale(${0.85 + 0.15 * back((k - 0.3) / 0.35)})`;
+          const b = $('buy');
+          b.style.opacity = out((k - 0.7) / 0.3);
+          b.style.transform = `scale(${0.85 + 0.15 * back((k - 0.7) / 0.4)})`;
+        }
+        $('wm').style.opacity = t < R.end ? 1 : 0;
+        const flashAt = (t0, d, a) => (t >= t0 && t < t0 + d ? (1 - (t - t0) / d) * a : 0);
+        $('flash').style.opacity = Math.max(
+          ...R.flashes.map((f, i) => flashAt(f, i === 0 ? 0.3 : 0.15, i === 0 ? 1 : 0.6)),
+          flashAt(R.end, 0.25, 0.85),
+        );
+      };
+      window.seek(0);
+    </script>
+  </body>
+</html>
