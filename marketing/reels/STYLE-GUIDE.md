@@ -231,16 +231,25 @@ Each theme lists where it came from (S-numbers, §10) and what it needs.
   marketplace), "where your car was made", RTO codes. No voiceover needed.
 - **Needs:** in-house with an SVG map; use names, not manufacturer logos.
 
-### T9 — Car portrait _(music only)_
+### T9 — Car of the week _(listing reel)_ — template
 
-- **From:** S15 (Maruti 800, "Drive through time").
-- **Look:** one car, slow camera moves (Ken Burns on photos), detail shots
-  (badge, tail lamp, steering wheel, seat), a large title and a small
-  subtitle, loop back to the profile shot.
-- **Use for:** a featured car from a Dealers Drive dealer, nostalgia posts
-  (Maruti 800, Ambassador, Premier Padmini), "car of the week".
-- **Needs:** real photos of the car (a dealer's listing photos with
-  permission), or generated 3D footage.
+- **From:** S15 (Maruti 800, "Drive through time"), reworked for listings: our
+  first was the 2016 Range Rover Evoque.
+- **Look:** vertical, on the white of the listing photos. A price hook
+  ("A RANGE ROVER FOR ₹21 LAKH?") and a serif title over a tracking reveal of
+  the side profile; on the beat drop, cuts every beat to camera moves across
+  the exterior photos — pans along the body, push-ins on lamps and badges,
+  pull-out reveals — with spec chips; then the price, a QR code to the listing
+  and the logo.
+- **Use for:** featuring one listed car, especially an aspirational one.
+- **Needs:** the listing's own photos (with the dealer's agreement) and a music
+  track. A ready template: `marketing/reels/templates/car-of-the-week/`.
+- **Rules:** clean eased motion only, no shake or beat-bounce; exterior photos
+  only; every spec from the listing; take the reel down when the car sells.
+- **Learned:** cutting the car out to place it on a dark set needs an AI matte
+  (white paint on a white studio defeats colour keying), and rotated
+  "tilt your phone" framing and dark sets were rejected for listings in favour
+  of vertical on white.
 
 ### T10 — Realistic 3D / X-ray
 
@@ -272,18 +281,18 @@ Each theme lists where it came from (S-numbers, §10) and what it needs.
 
 ## 5. Choosing a theme for a script
 
-| The script is…                                   | Theme                       | Caption style |
-| ------------------------------------------------ | --------------------------- | ------------- |
-| A driving or safety technique                    | T1 Night Road HUD           | C4 or C1      |
-| "X things to do / check / know"                  | T2 Numbered tips            | C3            |
-| A comparison or "who is right"                   | T3 A vs B                   | C1            |
-| How a part, button or system works               | T4 Cutaway + live meters    | C1 or C2      |
-| A common belief that is wrong                    | T5 Myth vs fact on T1/T3/T4 | as the base   |
-| A "why is…" trivia question                      | T6 Quiz                     | C3            |
-| Market news, prices, rankings, marketplace data  | T7 Editorial list           | C4            |
-| No voiceover, music-led                          | T8 Map or T9 Portrait       | none          |
-| Needs to look photoreal and credits are approved | T10 3D                      | C1            |
-| A head-to-head of figures: who sold the most     | T11 Guess the winner        | C1, few words |
+| The script is…                                   | Theme                        | Caption style |
+| ------------------------------------------------ | ---------------------------- | ------------- |
+| A driving or safety technique                    | T1 Night Road HUD            | C4 or C1      |
+| "X things to do / check / know"                  | T2 Numbered tips             | C3            |
+| A comparison or "who is right"                   | T3 A vs B                    | C1            |
+| How a part, button or system works               | T4 Cutaway + live meters     | C1 or C2      |
+| A common belief that is wrong                    | T5 Myth vs fact on T1/T3/T4  | as the base   |
+| A "why is…" trivia question                      | T6 Quiz                      | C3            |
+| Market news, prices, rankings, marketplace data  | T7 Editorial list            | C4            |
+| No voiceover, music-led                          | T8 Map or T9 Car of the week | none          |
+| Needs to look photoreal and credits are approved | T10 3D                       | C1            |
+| A head-to-head of figures: who sold the most     | T11 Guess the winner         | C1, few words |
 
 When two fit, prefer the darker theme (T1, T2, T4): it is closest to the brand.
 Vary the theme across the week so the grid does not repeat.
@@ -396,9 +405,10 @@ its cover. Templates live in `marketing/reels/templates/<name>/`, each with a
 README. Work happens in a folder outside the repository; only the template is
 committed.
 
-| Template           | Theme | For                                   |
-| ------------------ | ----- | ------------------------------------- |
-| `guess-the-winner` | T11   | Head-to-head figures with a race hook |
+| Template           | Theme | For                                                       |
+| ------------------ | ----- | --------------------------------------------------------- |
+| `guess-the-winner` | T11   | Head-to-head figures with a race hook                     |
+| `car-of-the-week`  | T9    | One listing as a beat-cut reel with a price and QR ending |
 
 ---
 
